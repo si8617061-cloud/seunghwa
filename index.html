@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>승화 아케이드 — 인형뽑기 & 가챠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header class="header">
+    <h1>🎮 승화 아케이드</h1>
+    <div class="wallet">
+      <span class="coin-icon">🪙</span>
+      <span id="coinBalance">500</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="claw" role="tab" aria-selected="true">🧸 인형뽑기</button>
+    <button class="tab" data-tab="gacha" role="tab" aria-selected="false">✨ 랜덤 가챠</button>
+  </nav>
+
+  <!-- 인형뽑기 -->
+  <section id="clawPanel" class="panel active" role="tabpanel">
+    <div class="machine">
+      <div class="machine-top">
+        <span class="neon">CLAW MASTER</span>
+        <span class="cost">1회 · 50🪙</span>
+      </div>
+      <canvas id="clawCanvas" width="480" height="380"></canvas>
+      <div class="controls">
+        <button id="clawLeft" class="ctrl-btn" aria-label="왼쪽">◀</button>
+        <button id="clawDrop" class="ctrl-btn drop">집기!</button>
+        <button id="clawRight" class="ctrl-btn" aria-label="오른쪽">▶</button>
+      </div>
+      <p class="hint">← → 이동 · 스페이스 또는 「집기!」로 집어 올리기</p>
+    </div>
+    <aside class="collection-side">
+      <h3>내 인형 (<span id="plushCount">0</span>)</h3>
+      <ul id="plushList" class="item-grid"></ul>
+    </aside>
+  </section>
+
+  <!-- 가챠 -->
+  <section id="gachaPanel" class="panel" role="tabpanel" hidden>
+    <div class="gacha-stage">
+      <div class="capsule-machine">
+        <div class="capsule-window" id="capsuleWindow">
+          <div class="capsule-ball" id="capsuleBall">?</div>
+        </div>
+        <div class="gacha-info">
+          <h2>럭키 가챠</h2>
+          <p class="rates">일반 60% · 레어 25% · 에픽 12% · 레전드 3%</p>
+          <p class="pity-text">천장: <span id="pityCount">0</span>/90 (레전드 보장)</p>
+        </div>
+      </div>
+      <div class="gacha-buttons">
+        <button id="gachaSingle" class="gacha-btn">1회 뽑기 <span>100🪙</span></button>
+        <button id="gachaTen" class="gacha-btn ten">10연차 <span>900🪙</span></button>
+      </div>
+      <div id="gachaResult" class="gacha-result hidden"></div>
+    </div>
+    <aside class="collection-side">
+      <h3>가챠 도감 (<span id="gachaCount">0</span>)</h3>
+      <ul id="gachaList" class="item-grid"></ul>
+    </aside>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/claw.js"></script>
+  <script src="js/gacha.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
